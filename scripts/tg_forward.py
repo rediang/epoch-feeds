@@ -43,6 +43,8 @@ MEDIA_LIMIT = 50 * 1024 * 1024
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
 
 ITEM_RE = re.compile(r"<item>([\s\S]*?)</item>")
+# RSSHub prepends the message being replied to as <div class="rsshub-quote">…</div>; don't repost it
+REPLY_QUOTE_RE = re.compile(r'<div class="rsshub-quote">[\s\S]*?</blockquote>\s*</div>')
 ALLOWED = {"b", "strong", "i", "em", "u", "ins", "s", "strike", "del", "code", "pre", "tg-spoiler"}
 
 
@@ -297,7 +299,7 @@ def main() -> int:
         print(f"{key}: {len(new)} new post(s)")
         for it in new:
             p = TgHTML(src)
-            p.feed(it["html"])
+            p.feed(REPLY_QUOTE_RE.sub("", it["html"]))
             p.close()
             body = apply_footer(p.result(), job)
             try:
