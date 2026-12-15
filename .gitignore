@@ -4,4 +4,3 @@ __pycache__/
 feeds/*
 !feeds/yt-*.xml
 index.html
-tg_state.json

@@ -28,15 +28,4 @@ YouTube 镜像示例：
 
 ## Telegram 频道转发
 
-`forward.json` 里配置要转发的频道：GitHub Actions 每 15 分钟用 RSSHub 抓取源频道（`/telegram/channel/频道名`），把新帖原文（文字、格式、图片、视频）用你的机器人发到目标频道，并把源频道的尾巴替换成 `footer`。
-
-- 机器人令牌：仓库 Settings → Secrets and variables → Actions → New repository secret，名称 `TELEGRAM_BOT_TOKEN`。没填就跳过转发。
-- 机器人必须是目标频道的管理员（有"发布消息"权限）。
-- 每个源第一次运行时只记录进度、不发帖，之后只转发新帖。进度保存在 Actions 缓存里（`tg_state.json`）。
-- 会员自定义动态表情会以对应的普通表情发出（Telegram 不允许普通机器人发自定义表情）。
-
-新增一个源，往 `forward.json` 加一项：
-
-```json
-{"source": "频道名", "target": "@aw288", "footer_regex": "源频道尾巴的正则", "footer": "📣频道:@AW288 投稿:@XG1100"}
-```
+已改到 Mac 上运行（rsshub 文件夹里的 `tg-forwarder` 容器，每 5 分钟检查一次），因为 GitHub 免费版的定时任务实际每天只跑 1–2 次，不适合实时转发。
