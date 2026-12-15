@@ -2,6 +2,8 @@
 
 纪元自建 RSS：GitHub Actions 每小时抓取上游源，清洗后发布到 GitHub Pages。
 
+> 2026-12-15：已清空全部旧源（新闻 RSS 与 YouTube 镜像），准备改为 Telegram 频道源（RSSHub 路由 `rsshub:/telegram/channel/频道名`）。
+
 也镜像部分 YouTube 频道官方 Atom 源（`youtube.json`），写入 `feeds/yt-<channel_id>.xml`，保留原始 `yt:videoId` / `media:*` 字段；抓取失败时保留上次成功的文件。
 
 ## 用法
