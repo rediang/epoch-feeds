@@ -1,7 +1,7 @@
 name: Build RSS feeds
 on:
   schedule:
-    - cron: "*/15 * * * *"   # 每 15 分钟（GitHub 高峰期可能延迟几分钟）
+    - cron: "15 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -37,28 +37,6 @@ jobs:
           # 在仓库 Settings → Secrets and variables → Actions 里添加 YT_API_KEY；没有就退回旧的抓取方式
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
         run: python scripts/build_feeds.py
-      # ---- 转发 Telegram 频道新帖到自己的频道（配置见 forward.json）----
-      - name: Restore forward state
-        uses: actions/cache/restore@v4
-        with:
-          path: tg_state.json
-          key: tgstate-${{ github.run_id }}
-          restore-keys: tgstate-
-      - name: Forward Telegram posts
-        continue-on-error: true
-        env:
-          RSSHUB_BASE: http://localhost:1200
-          # 在仓库 Settings → Secrets and variables → Actions 里添加 TELEGRAM_BOT_TOKEN；没有就跳过转发
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-        run: |
-          pip install -q requests
-          python scripts/tg_forward.py
-      - name: Save forward state
-        if: always() && hashFiles('tg_state.json') != ''
-        uses: actions/cache/save@v4
-        with:
-          path: tg_state.json
-          key: tgstate-${{ github.run_id }}
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
